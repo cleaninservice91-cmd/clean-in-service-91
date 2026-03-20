@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Clean In Service 91</title>
+<style>
+body { font-family: Arial; margin:0; background:#f5f7fa; }
+header { background: linear-gradient(90deg,#0ea5e9,#22c55e); color:white; padding:20px; text-align:center;}
+img { width:100px; border-radius:20px; }
+.container { padding:20px; }
+input, textarea { width:100%; padding:10px; margin:5px 0; border-radius:10px; border:1px solid #ccc;}
+button { background:#22c55e; color:white; border:none; padding:10px; border-radius:10px; width:100%; }
+.card { background:white; padding:15px; border-radius:15px; margin-top:10px;}
+</style>
+</head>
+<body>
+
+<header>
+<img src="https://i.postimg.cc/MxY7XW8x/Screenshot-20260318-204435-Whats-App.jpg"/>
+<h1>Clean In Service 91</h1>
+<p>Nettoyage • Solutions • Conseils</p>
+</header>
+
+<div class="container">
+<h2>Ajouter un pointage</h2>
+<input id="site" placeholder="Nom du site"/>
+<input id="employee" placeholder="Nom de l'employé"/>
+<textarea id="comment" placeholder="Remontée"></textarea>
+<button onclick="add()">Enregistrer</button>
+
+<div id="list"></div>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("cis91")||"[]");
+
+function render(){
+const list = document.getElementById("list");
+list.innerHTML="";
+data.forEach(d=>{
+list.innerHTML += `<div class="card">
+<b>${d.site}</b><br/>
+${d.employee}<br/>
+${d.comment}
+</div>`;
+});
+}
+render();
+
+function add(){
+const site = document.getElementById("site").value;
+const employee = document.getElementById("employee").value;
+const comment = document.getElementById("comment").value;
+
+data.unshift({site, employee, comment});
+localStorage.setItem("cis91", JSON.stringify(data));
+render();
+}
+</script>
+
+</body>
+</html>
